@@ -4,32 +4,32 @@
 
 @layer base {
   body {
-    @apply bg-slate-900 text-slate-100 font-sans selection:bg-indigo-500/30;
+    @apply bg-[#F0F9FB] text-slate-800 font-sans selection:bg-[#0A91B1]/20;
   }
 }
 
 @layer components {
   .word-search-cell {
-    @apply w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-12 lg:h-12 xl:w-14 xl:h-14 flex items-center justify-center border border-white/20 text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold uppercase cursor-pointer select-none transition-all duration-200 ease-out;
+    @apply w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 lg:w-12 lg:h-12 xl:w-14 xl:h-14 flex items-center justify-center border border-[#0A91B1]/20 bg-white text-slate-800 rounded-lg text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold uppercase cursor-pointer select-none transition-colors duration-150;
   }
 
   .word-search-cell:hover {
-    @apply bg-white/30 shadow-inner;
+    @apply bg-[#0A91B1]/10;
   }
 
   .word-search-cell.selected {
-    @apply bg-indigo-500/80 text-white border-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.5)] transform scale-105 z-10;
+    @apply bg-[#0A91B1] text-white border-[#0A91B1] z-10;
   }
 
   .word-search-cell.found {
-    @apply bg-emerald-500/80 text-white border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.5)];
+    @apply bg-emerald-600 text-white border-emerald-600;
   }
 
   .word-list-item {
-    @apply px-3 py-1.5 rounded-md bg-white/10 text-white font-medium tracking-wide transition-all duration-300 lg:text-xl lg:px-5 lg:py-2.5;
+    @apply px-3 py-1.5 rounded-lg bg-[#0A91B1]/10 text-slate-800 border border-[#0A91B1]/20 font-medium tracking-wide transition-colors duration-200 lg:text-xl lg:px-5 lg:py-2.5;
   }
 
   .word-list-item.found {
-    @apply bg-emerald-500/30 text-emerald-400 line-through opacity-70;
+    @apply bg-emerald-100 text-emerald-700 border-emerald-300 line-through opacity-75;
   }
 }

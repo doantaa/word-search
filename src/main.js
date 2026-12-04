@@ -11,7 +11,7 @@ import modalsHTML from './ui/modals.html?raw';
 const GAME_PACKS = [
   {
     id: 'pack-a',
-    name: 'A',
+    name: '1',
     description: 'Paket A',
     timeLimit: 120,
     gridSize: 12,
@@ -26,11 +26,11 @@ const GAME_PACKS = [
   },
   {
     id: 'pack-b',
-    name: 'B',
+    name: '2',
     description: 'Paket B',
     timeLimit: 120,
     gridSize: 12,
-    color: '#ffdd00',
+    color: '#0A91B1',
     words: [
       { word: 'BANKSENTRAL', clue: 'Bank Indonesia adalah ... Republik Indonesia' },
       { word: 'BICARA', clue: 'Nama call center Bank Indonesia adalah…' },
@@ -41,7 +41,7 @@ const GAME_PACKS = [
   },
   {
     id: 'pack-c',
-    name: 'C',
+    name: '3',
     description: 'Paket C',
     timeLimit: 120,
     gridSize: 12,
@@ -56,11 +56,11 @@ const GAME_PACKS = [
   },
   {
     id: 'pack-d',
-    name: 'D',
+    name: '4',
     description: 'Paket D',
     timeLimit: 120,
     gridSize: 12,
-    color: '#ffdd00',
+    color: '#0A91B1',
     words: [
       { word: 'BANGGA', clue: 'Apakah kepanjangan huruf B dalam CBP Rupiah?' },
       { word: 'SKIMMING', clue: 'Jenis kejahatan cyber dengan cara mencuri data kartu debit atau kartu kredit untuk menarik dana di rekening korban disebut.' },
@@ -71,7 +71,7 @@ const GAME_PACKS = [
   },
   {
     id: 'pack-e',
-    name: 'E',
+    name: '5',
     description: 'Paket E',
     timeLimit: 120,
     gridSize: 12,
@@ -86,11 +86,11 @@ const GAME_PACKS = [
   },
   {
     id: 'pack-f',
-    name: 'F',
+    name: '6',
     description: 'Paket F',
     timeLimit: 120,
     gridSize: 12,
-    color: '#ffdd00',
+    color: '#0A91B1',
     words: [
       { word: 'GIRAL', clue: 'Alat pembayaran non-tunai seperti cek dan kartu debit/kredit termasuk dalam kategori uang…' },
       { word: 'INFLASI', clue: 'Kenaikan tingkat harga barang dan jasa secara umum dan terus-menerus dalam suatu perekonomian disebut ….' },
@@ -159,6 +159,16 @@ class AppManager {
     // DEBUG
     const urlParams = new URLSearchParams(window.location.search);
     const debugScreen = urlParams.get('screen');
+    if (debugScreen) {
+      this.currentPack = GAME_PACKS[0];
+      if (debugScreen === 'game') {
+        this.startGame(this.currentPack);
+      } else if (debugScreen === 'countdown') {
+        this.startCountdown(this.currentPack);
+      } else {
+        this.showScreen(debugScreen);
+      }
+    }
     this.setupMusic();
   }
 
@@ -249,11 +259,9 @@ class AppManager {
 
     GAME_PACKS.forEach(pack => {
       const card = document.createElement('div');
-      card.className = 'p-6 rounded-2xl shadow-lg border border-white/30 hover:border-white/60 transition-all cursor-pointer transform hover:-translate-y-1';
-      card.style.backgroundColor = `${pack.color}44`; // 44 is ~25% opacity
-      card.style.backdropFilter = 'blur(8px)';
+      card.className = 'p-6 rounded-2xl bg-white/95 border-2 border-[#0A91B1]/30 hover:border-[#0A91B1] hover:bg-[#E6F6FA] transition-colors cursor-pointer shadow-sm';
       card.innerHTML = `
-        <h3 class="text-6xl text-center my-16 font-bold text-white">${pack.name}</h3>
+        <h3 class="text-6xl text-center my-16 font-bold text-[#0A91B1]">${pack.name}</h3>
       `;
 
       card.addEventListener('click', () => {

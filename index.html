@@ -8,20 +8,20 @@
   <title>Word Search Game</title>
 </head>
 
-<body class="min-h-screen flex flex-col antialiased text-slate-100 overflow-x-hidden relative">
+<body class="min-h-screen flex flex-col antialiased text-slate-800 bg-[#F0F9FB] overflow-x-hidden relative">
 
   <!-- Background Image -->
   <div id="game-background"
     class="fixed inset-0 z-0 pointer-events-none bg-cover bg-center bg-no-repeat opacity-100 transition-opacity duration-1000"
-    style="background-image: url('https://cdn.jsdelivr.net/gh/repixelhouse/personal-cdn@main/portfolio/BG_polos.jpg');">
+    style="background-image: url('https://cdn.jsdelivr.net/gh/repixelhouse/personal-cdn@main/portfolio/KITB/background.jpg');">
   </div>
-  <div class="fixed inset-0 z-0 pointer-events-none bg-slate-900/10"></div>
+  <div class="fixed inset-0 z-0 pointer-events-none bg-white/40"></div>
 
   <div id="app" class="flex-grow flex flex-col relative w-full h-full"></div>
 
   <!-- Music Toggle Button -->
   <button id="music-toggle"
-    class="fixed top-4 right-4 z-50 p-3 bg-white/10 hover:bg-white/20 backdrop-blur-md rounded-full border border-white/30 transition-all duration-300 shadow-lg text-white">
+    class="fixed top-4 right-4 z-50 p-3 bg-white/90 hover:bg-white rounded-full border border-[#0A91B1]/30 transition-colors duration-200 shadow-sm text-[#0A91B1]">
     <svg id="music-on-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
