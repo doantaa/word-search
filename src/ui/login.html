@@ -1,0 +1,21 @@
+<!-- Screen 0: Login -->
+<div id="login-screen"
+  class="absolute inset-0 flex flex-col justify-center items-center z-40 transition-opacity duration-500">
+  <div
+    class="animate-floatIn p-10 text-center max-w-sm w-full mx-4 bg-white/95 rounded-3xl shadow-md border border-[#0A91B1]/20">
+    <h2 class="text-2xl font-bold text-slate-800 mb-6">Akses Terkunci</h2>
+
+    <input type="password" id="input-login-password"
+      class="w-full border border-[#0A91B1]/20 rounded-xl px-4 py-3 text-slate-800 mb-4 focus:outline-none focus:ring-2 focus:ring-[#0A91B1] text-center text-xl bg-white"
+      placeholder="Masukkan Password" />
+
+    <button id="btn-login-submit"
+      class="w-full py-3 px-6 rounded-xl bg-[#0A91B1] hover:bg-[#087894] text-white font-bold transition-colors active:scale-95">
+      Masuk
+    </button>
+
+    <p id="login-error-msg" class="text-red-600 bg-red-100 font-semibold text-sm mt-4 hidden py-1.5 px-3 rounded-xl">
+      ❌ Password salah!
+    </p>
+  </div>
+</div>

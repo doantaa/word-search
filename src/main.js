@@ -1,5 +1,6 @@
 import './style.css';
 import { GameController } from './modules/GameController.js';
+import loginHTML from './ui/login.html?raw';
 import homeHTML from './ui/home.html?raw';
 import selectHTML from './ui/select.html?raw';
 import instructionHTML from './ui/instruction.html?raw';
@@ -107,11 +108,17 @@ class AppManager {
     this.currentPack = null;
 
     // Screens
+    this.loginScreen = document.getElementById('login-screen');
     this.homeScreen = document.getElementById('home-screen');
     this.selectScreen = document.getElementById('select-screen');
     this.instructionScreen = document.getElementById('instruction-screen');
     this.countdownScreen = document.getElementById('countdown-screen');
     this.gameScreen = document.getElementById('game-screen');
+
+    // Login elements
+    this.loginPasswordInput = document.getElementById('input-login-password');
+    this.loginSubmitBtn = document.getElementById('btn-login-submit');
+    this.loginErrorMsg = document.getElementById('login-error-msg');
 
     // Elements
     this.packsContainer = document.getElementById('packs-container');
@@ -154,22 +161,47 @@ class AppManager {
       if (this.gameController) this.gameController.start();
     });
 
+    if (this.loginSubmitBtn) {
+      this.loginSubmitBtn.addEventListener('click', () => this.handleLogin());
+    }
+    if (this.loginPasswordInput) {
+      this.loginPasswordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') this.handleLogin();
+      });
+    }
+
     this.renderPacks();
 
-    // DEBUG
+    // DEBUG: simpan pending screen, tunggu login
     const urlParams = new URLSearchParams(window.location.search);
-    const debugScreen = urlParams.get('screen');
-    if (debugScreen) {
-      this.currentPack = GAME_PACKS[0];
-      if (debugScreen === 'game') {
-        this.startGame(this.currentPack);
-      } else if (debugScreen === 'countdown') {
-        this.startCountdown(this.currentPack);
-      } else {
-        this.showScreen(debugScreen);
-      }
-    }
+    this.pendingScreen = urlParams.get('screen');
     this.setupMusic();
+  }
+
+  handleLogin() {
+    const pwd = this.loginPasswordInput.value.trim().toLowerCase();
+
+    if (pwd === 'brother3112' || pwd === 'doanta') {
+      this.loginErrorMsg.classList.add('hidden');
+
+      this.currentPack = GAME_PACKS[0];
+      if (this.pendingScreen === 'game') {
+        this.startGame(this.currentPack);
+      } else if (this.pendingScreen === 'countdown') {
+        this.startCountdown(this.currentPack);
+      } else if (this.pendingScreen) {
+        this.showScreen(this.pendingScreen);
+      } else {
+        this.showScreen('home');
+      }
+      this.pendingScreen = null;
+
+      if (!this.isMusicPlaying && !this.userMuted) {
+        this.playMusic();
+      }
+    } else {
+      this.loginErrorMsg.classList.remove('hidden');
+    }
   }
 
   setupMusic() {
@@ -232,7 +264,8 @@ class AppManager {
 
   showScreen(screenName) {
     // Hide all
-    [this.homeScreen, this.selectScreen, this.instructionScreen, this.countdownScreen, this.gameScreen].forEach(el => {
+    [this.loginScreen, this.homeScreen, this.selectScreen, this.instructionScreen, this.countdownScreen, this.gameScreen].forEach(el => {
+      if (!el) return;
       el.style.opacity = '0';
       el.style.pointerEvents = 'none';
       el.style.zIndex = '0';
@@ -240,6 +273,7 @@ class AppManager {
 
     // Show target
     let target;
+    if (screenName === 'login') target = this.loginScreen;
     if (screenName === 'home') target = this.homeScreen;
     if (screenName === 'select') target = this.selectScreen;
     if (screenName === 'instruction') target = this.instructionScreen;
@@ -316,6 +350,7 @@ class AppManager {
 const appContainer = document.getElementById('app');
 if (appContainer) {
   appContainer.innerHTML = `
+    ${loginHTML}
     ${homeHTML}
     ${selectHTML}
     ${instructionHTML}
